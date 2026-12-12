@@ -6,7 +6,6 @@ import { DownloadButtons } from "@/components/download-buttons";
 import { FeatureTour } from "@/components/feature-tour";
 import { Maintainers } from "@/components/maintainers";
 import { AppIcon, AppLogo } from "@/components/brand";
-import { AntigravityIcon } from "@/lib/icons";
 import { external } from "@/lib/utils";
 import { REPO_URL, RELEASES_URL, getBetaRelease, getContributors, getStableRelease } from "@/lib/github";
 import "./desktop.css";
@@ -44,10 +43,6 @@ export default async function Home() {
             </TrackedLink>
           </p>
           <DownloadButtons stable={stable} beta={beta} />
-          <p className="beta-note">
-            <AntigravityIcon aria-hidden="true" />
-            The beta adds Antigravity and lists Cursor as Grok Build.
-          </p>
         </section>
       </main>
       <footer className="shell footer">

@@ -243,4 +243,4 @@
 
 - Use the page’s existing Geist Sans family for headings, body text and logo labels. Only the two statements “Built for Mac. Open source.” take periods in a heading. The preview retains the Mac system font and code uses Geist Mono.
 - Show all 12 [stable providers](https://github.com/robinebers/openusage/blob/v0.8.1/docs/providers.md) with their names and docs links. Use one row on wide screens and wrap to six, four or three columns as space allows.
-- Size the poster to leave space for the logos on shorter laptops. Keep the Antigravity mark and the [beta changes](https://github.com/robinebers/openusage/blob/v0.8.2-beta.4/docs/providers.md) beside the beta download. Place “Add a provider” with the open-source links.
+- Size the poster to leave space for the logos on shorter laptops. Keep the beta link without extra copy. Place “Add a provider” with the open-source links.

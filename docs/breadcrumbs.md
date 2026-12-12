@@ -89,3 +89,5 @@
 - Served the production build on the Mac’s Wi-Fi address, keeping localhost on the same port. Verified the page, all 12 provider marks and the mascot through the LAN URL from the Mac.
 
 - Restored both periods in “Built for Mac. Open source.” only. Verified the local and Wi-Fi previews and checked that the heading stays on two lines from 320 to 1440 px.
+
+- Removed the beta description and icon below the download buttons. The version numbers still come from GitHub Releases.

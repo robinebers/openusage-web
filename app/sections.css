@@ -184,8 +184,6 @@
 .closing p a { white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #fff1d470 }
 .closing p a:hover { text-decoration-color: currentColor }
 .closing .install-options { margin-top: 30px }
-.closing .beta-note { margin-top: 18px; font-size: 14px; opacity: .78 }
-.beta-note svg { display: inline-block; width: 18px; height: 18px; margin-right: 6px; vertical-align: -4px }
 .beta-link { background: #09151b80; border-color: #fff1d44a }
 .beta-link:hover { border-color: currentColor }
 .footer, .footer nav { display: flex; align-items: center; gap: 28px }
