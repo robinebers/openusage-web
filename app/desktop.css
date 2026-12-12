@@ -86,6 +86,8 @@
   pointer-events: none;
   user-select: none;
 }
+.lookout img { width: 100%; height: auto }
+
 .hero h1 {
   font-size: min(5.7vw, 100px);
   font-weight: 730;

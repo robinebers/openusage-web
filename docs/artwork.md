@@ -14,6 +14,22 @@ The seven illustrations were created on 2026-12-12 with the built-in imagegen to
 | [Valley](../public/posters/valley.webp) | 2,021 × 778 | Wide illustration at the download links. |
 | [Valley for phones](../public/posters/valley-portrait.webp) | 1,086 × 1,448 | Keeps both the lookout and the tower in view. |
 
+## Lookout motion
+
+[lookout.cpp](../tools/lookout.cpp) renders three small transparent WebPs offline. To regenerate them
+on macOS with Homebrew libwebp, run these commands from the repository root.
+
+```sh
+webp="$(brew --prefix webp)"
+c++ -std=c++17 -O3 -I"$webp/include" -L"$webp/lib" tools/lookout.cpp -lwebp -o /tmp/openusage-lookout
+/tmp/openusage-lookout public/posters
+```
+
+- [grip.webp](../public/posters/grip.webp) masks a second instance of the same cached poster. The binoculars pivot near the eyepiece, with the mask fading into the gloves.
+- [glint.webp](../public/posters/glint.webp) brightens each lens star on the moving layer.
+- [blink.webp](../public/posters/blink.webp) covers both eyes for a blink. A hover crops it to one eye for a wink.
+- [lookout.css](../app/lookout.css) anchors the overlays and the pulsing green light to the poster's original pixel grid. Reduced motion uses the untouched poster.
+
 ## Page and share images
 
 - [Hero](../components/hero-content.tsx) and [layout](../app/desktop.css) position the lookout between the headline and the [interactive menu](../components/preview/). All lettering and controls are rendered in HTML.

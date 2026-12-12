@@ -9,6 +9,7 @@ import { AppIcon, AppLogo } from "@/components/brand";
 import { external } from "@/lib/utils";
 import { REPO_URL, RELEASES_URL, getBetaRelease, getContributors, getStableRelease } from "@/lib/github";
 import "./desktop.css";
+import "./lookout.css";
 import "./sections.css";
 
 const footerLinks = [

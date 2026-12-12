@@ -244,3 +244,8 @@
 - Use the page’s existing Geist Sans family for headings, body text and logo labels. Only the two statements “Built for Mac. Open source.” take periods in a heading. The preview retains the Mac system font and code uses Geist Mono.
 - Show all 12 [stable providers](https://github.com/robinebers/openusage/blob/v0.8.1/docs/providers.md) with their names and docs links. Use one row on wide screens and wrap to six, four or three columns as space allows.
 - Size the poster to leave space for the logos on shorter laptops. Keep the beta link without extra copy. Place “Add a provider” with the open-source links.
+
+### Illustrated lookout motion
+
+- Preserve the original poster and share cards. Pivot only the binoculars and the grip. Keep the lens glints attached to the moving layer.
+- Give the green light, blink and binoculars different timings so they rarely coincide. Keep the wink on hover. Reduced motion shows the original illustration.

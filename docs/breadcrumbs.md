@@ -91,3 +91,9 @@
 - Restored both periods in “Built for Mac. Open source.” only. Verified the local and Wi-Fi previews and checked that the heading stays on two lines from 320 to 1440 px.
 
 - Removed the beta description and icon below the download buttons. The version numbers still come from GitHub Releases.
+
+### Illustrated lookout motion
+
+- [lookout.cpp](../tools/lookout.cpp) renders the grip mask, blink and lens glint. See [artwork](artwork.md) for the build command. The three WebPs total about 15 KiB.
+- [lookout.css](../app/lookout.css) pulses the LED over 4.6 seconds, lifts and lowers the binoculars over 5.8 seconds and blinks every 7.6 seconds. Hovering over the poster triggers a wink.
+- Production build, lint and typecheck passed. Chrome and WebKit checks covered the raised position, pulse, blink, hover wink, reduced motion and touch controls. Verified responsive layout at 23 widths from 320 to 2560 px.

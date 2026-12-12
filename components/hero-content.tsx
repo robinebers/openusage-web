@@ -18,15 +18,17 @@ export function HeroContent({ stable }: { stable: Release | null }) {
           <span>macOS 15+</span>
         </div>
       </div>
-      <Image
-        src="/posters/lookout.webp"
-        alt="A little vintage Mac in a red parka smiles above a pair of binoculars aimed at the menu bar."
-        className="lookout"
-        width={1312}
-        height={1199}
-        unoptimized
-        preload
-      />
+      <div className="lookout">
+        <Image
+          src="/posters/lookout.webp"
+          alt="A little vintage Mac in a red parka smiles above a pair of binoculars aimed at the menu bar."
+          width={1312}
+          height={1199}
+          unoptimized
+          preload
+        />
+        <span className="binoculars" aria-hidden="true" />
+      </div>
     </section>
   );
 }
