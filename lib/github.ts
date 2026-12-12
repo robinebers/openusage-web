@@ -21,9 +21,27 @@ export interface Contributor {
   contributions: number;
 }
 
-interface Release {
+export interface Release {
   version: string;
   url: string;
+  downloadUrl: string;
+}
+
+interface GitHubRelease {
+  tag_name: string;
+  html_url: string;
+  assets: { name: string; browser_download_url: string }[];
+  prerelease: boolean;
+  draft: boolean;
+}
+
+function releaseInfo(release: GitHubRelease): Release {
+  const diskImage = release.assets.find((asset) => asset.name.endsWith(".dmg"));
+  return {
+    version: release.tag_name.replace(/^v/, ""),
+    url: release.html_url,
+    downloadUrl: diskImage?.browser_download_url ?? release.html_url,
+  };
 }
 
 /** Latest stable release. GitHub's `releases/latest` already skips prereleases
@@ -35,8 +53,7 @@ export async function getStableRelease(): Promise<Release | null> {
       { headers: ghHeaders(), next: { revalidate: 3600 } }
     );
     if (!res.ok) return null;
-    const data = (await res.json()) as { tag_name: string; html_url: string };
-    return { version: data.tag_name.replace(/^v/, ""), url: data.html_url };
+    return releaseInfo(await res.json());
   } catch {
     return null;
   }
@@ -51,38 +68,12 @@ export async function getBetaRelease(): Promise<Release | null> {
       { headers: ghHeaders(), next: { revalidate: 3600 } }
     );
     if (!res.ok) return null;
-    const data = (await res.json()) as Array<{
-      tag_name: string;
-      html_url: string;
-      prerelease: boolean;
-      draft: boolean;
-    }>;
+    const data: GitHubRelease[] = await res.json();
     const beta = data.find((r) => r.prerelease && !r.draft);
-    if (!beta) return null;
-    return { version: beta.tag_name.replace(/^v/, ""), url: beta.html_url };
+    return beta ? releaseInfo(beta) : null;
   } catch {
     return null;
   }
-}
-
-/** The version the hero's "NEW" pill announces. */
-export const NEW_IN_VERSION = "0.8.0";
-
-function isAtLeast(version: string, min: string): boolean {
-  const parts = (v: string) => v.split("-")[0].split(".").map(Number);
-  const [a, b] = [parts(version), parts(min)];
-  for (let i = 0; i < 3; i++) {
-    if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) > (b[i] ?? 0);
-  }
-  return true;
-}
-
-/** Where the "NEW" pill links: the stable release once it has shipped, else the
- *  newest pre-release of it, else the releases page. */
-export function newInReleaseUrl(stable: Release | null, beta: Release | null): string {
-  if (stable && isAtLeast(stable.version, NEW_IN_VERSION)) return `${RELEASES_URL}/tag/v${NEW_IN_VERSION}`;
-  if (beta?.version.startsWith(`${NEW_IN_VERSION}-`)) return beta.url;
-  return RELEASES_URL;
 }
 
 /** Contributors shown on the wall. The Swift rewrite lives on a fresh `main`

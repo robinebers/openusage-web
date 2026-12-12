@@ -1,116 +1,68 @@
-"use client";
-
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  GithubIcon,
-  NewTwitterIcon,
-  GlobalIcon,
-} from "@hugeicons-pro/core-solid-rounded";
+import { TrackedLink } from "@/components/tracked-link";
+import { GitHubMark } from "@/components/brand";
+import { REPO_URL, type Contributor } from "@/lib/github";
+import { external } from "@/lib/utils";
 
-type LinkType = "github" | "x" | "website";
-
-interface MaintainerLink {
-  type: LinkType;
-  href: string;
-  label?: string;
-}
-
-interface Maintainer {
-  name: string;
-  avatar: string;
-  subtitle: string;
-  links: MaintainerLink[];
-}
-
-const linkMeta: Record<LinkType, { icon: typeof GithubIcon; label: string }> = {
-  github: { icon: GithubIcon, label: "GitHub" },
-  x: { icon: NewTwitterIcon, label: "X" },
-  website: { icon: GlobalIcon, label: "Website" },
-};
-
-const maintainers: Maintainer[] = [
-  {
-    name: "Robin Ebers",
-    avatar: "/maintainers/robinebers.webp",
-    subtitle:
-      "AI educator who helps businesses put AI to work: automate the emails, content, and reports nobody wants to do, and build the simple tools their customers need.",
-    links: [
-      { type: "github", href: "https://github.com/robinebers" },
-      { type: "x", href: "https://x.com/robinebers" },
-      { type: "website", href: "https://robinebers.com", label: "robinebers.com" },
-    ],
-  },
-  {
-    name: "Mert Can Demir",
-    avatar: "/maintainers/validatedev.webp",
-    subtitle:
-      "Machine learning engineer who also ships macOS menu bar apps and Homebrew tools. Most of my public work is small utilities that fix everyday developer friction.",
-    links: [
-      { type: "github", href: "https://github.com/validatedev" },
-      { type: "x", href: "https://x.com/validatedev" },
-      { type: "website", href: "https://mertcandemir.dev" },
-    ],
-  },
-  {
-    name: "David Arutyunyan",
-    avatar: "/maintainers/waosdx.webp",
-    subtitle:
-      "Software engineer with a long habit of open-source side projects: dotfiles, parsers, small games, and benchmarks when something needs measuring.",
-    links: [
-      { type: "github", href: "https://github.com/davidarny" },
-      { type: "x", href: "https://x.com/waosdx" },
-    ],
-  },
+const maintainers = [
+  { name: "Robin Ebers", avatar: "robinebers", github: "robinebers", x: "robinebers", website: "https://robinebers.com" },
+  { name: "Mert Can Demir", avatar: "validatedev", github: "validatedev", x: "validatedev", website: "https://mertcandemir.dev" },
+  { name: "David Arutyunyan", avatar: "waosdx", github: "davidarny", x: "waosdx" },
 ];
 
-export function Maintainers() {
+export function Maintainers({ contributors }: { contributors: Contributor[] }) {
   return (
-    <section className="mx-auto flex w-full max-w-[1240px] flex-col gap-10 border-t border-line px-gutter py-[clamp(56px,7vw,88px)]">
-      <h2 className="display text-[clamp(34px,4.5vw,60px)] leading-[.95]">
-        Meet the maintainers.
-        <br />
-        <span className="text-brand">Keeping it sharp, one provider at a time.</span>
-      </h2>
-
-      <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-3">
-        {maintainers.map((m) => (
-          <figure key={m.name} className="flex flex-col gap-3.5 border-t-4 border-brand pt-4.5">
-            <div className="flex items-center gap-3.5">
-              <Image
-                src={m.avatar}
-                alt={m.name}
-                width={52}
-                height={52}
-                className="size-13 rounded-full object-cover"
-              />
-              <div className="flex flex-col gap-1">
-                <h3 className="text-[19px] leading-tight font-bold tracking-[-.02em]">{m.name}</h3>
-                <div className="flex items-center gap-2.5 text-muted">
-                  {m.links.map((link) => {
-                    const { icon, label: defaultLabel } = linkMeta[link.type];
-                    const label = link.label ?? defaultLabel;
-                    return (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${m.name} on ${label}`}
-                        title={label}
-                        className="transition-colors hover:text-brand"
-                      >
-                        <HugeiconsIcon icon={icon} className="h-4 w-4" />
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-            <p className="text-pretty text-[17px] leading-normal">{m.subtitle}</p>
-          </figure>
+    <section className="shell community" id="open-source" aria-labelledby="community-title">
+      <div>
+        <h2 className="section-title" id="community-title">Built for Mac.<br />Open source.</h2>
+        <p className="body-copy">
+          Written in Swift and SwiftUI. Released under the MIT license.
+        </p>
+        <div className="community-links">
+          <TrackedLink className="text-link" event="view_on_github_clicked" href={REPO_URL} {...external}>
+            <GitHubMark /> View on GitHub <ArrowUpRight size={16} />
+          </TrackedLink>
+          <a className="text-link" href={`${REPO_URL}/blob/main/docs/adding-a-provider.md`} {...external}>
+            Add a provider <ArrowUpRight size={15} />
+          </a>
+        </div>
+      </div>
+      <div className="people">
+        <h3>Maintainers</h3>
+        {maintainers.map(({ name, avatar, github, website, x }) => (
+          <div key={name} className="maintainer">
+            <Image alt="" width={35} height={35} src={`/maintainers/${avatar}.webp`} />
+            <strong>{name}</strong>
+            <a aria-label={`${name} on GitHub`} href={`https://github.com/${github}`} {...external}>GitHub</a>
+            <a aria-label={`${name} on X`} href={`https://x.com/${x}`} {...external}>X</a>
+            {website && <a aria-label={`${name}’s website`} href={website} {...external}>Website</a>}
+          </div>
         ))}
+        {contributors.length > 0 && (
+          <details className="contributors">
+            <summary>
+              <span>{contributors.length} contributors</span>
+              <span aria-hidden="true">
+                {contributors.slice(0, 6).map((c) => <Avatar key={c.login} person={c} />)}
+              </span>
+            </summary>
+            <div>
+              {contributors.map((c) => (
+                <a key={c.login} title={c.login} href={c.html_url} {...external}>
+                  <Avatar person={c} />
+                </a>
+              ))}
+            </div>
+          </details>
+        )}
       </div>
     </section>
   );
+}
+
+function Avatar({ person }: { person: Contributor }) {
+  // GitHub serves a size-specific, cached avatar.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img width={32} height={32} loading="lazy" src={`${person.avatar_url}&s=72`} alt={person.login} />;
 }

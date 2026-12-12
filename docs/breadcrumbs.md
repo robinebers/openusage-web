@@ -53,3 +53,39 @@
 
 - Muse Code added to `lib/plugins.ts` + `MuseIcon` in `lib/icons.tsx` (SCO-122). Counts ("12 providers", "and 8 more") derive from `plugins.length`. Verified: `tsc`, `eslint`, `next build`; headless Chromium at 1440 and 390.
 - Stale copy fixed (SCO-123): alerts card, meta/OG/Twitter/JSON-LD description (now `providerSummary` in `lib/plugins.ts`, shared with the hero), and a real README. Verified: `tsc`, `eslint`, `next build`; headless Chromium at 1440 and 390.
+
+## 2026-12-12
+
+- Replaced the landing page trailer with a working Mac menu bar preview in `components/preview/`. The latest beta’s dashboard and menu share local sample data from `readings.ts`. The main download resolves to the stable DMG in `lib/github.ts`.
+- Added day and dusk desktop and phone backgrounds, a feature tour, terminal output and a closing valley scene. See [artwork and prompts](artwork.md) for paths, sources and share cards. Retired the video files, posters, trailer component and unused button styles.
+- Matched the stable provider list, added Amp, kept the beta changes separate and removed the private icon registry dependency.
+- Passed frozen install, typecheck, lint, production build and Chrome and WebKit interaction checks at 320, 390, 1024 and 1440 px. Checked drag reordering in Chrome and responsive layout from 320 to 2560 px. The Vercel Analytics endpoint is unavailable on the local production server.
+
+### Illustrated lookout
+
+- Replaced the alpine backgrounds with seven [poster illustrations](artwork.md) in `public/posters/`. Updated both share images and the two closing scenes to match the portrait. Reference photos stayed outside the repository.
+- `app/desktop.css` controls the hero. `components/site-nav.tsx` opens the preview and navigation. `app/sections.css` handles the tour, contributors and closing landscape.
+- Passed typecheck, lint and a production build. Checked the preview, appearance, copy actions, navigation and tour in Chrome and WebKit at 320, 390, 768, 1024 and 1440 px. Verified dragging and checked 46 widths from 320 to 2560 px in Chrome.
+
+### Mac mascot
+
+- Replaced `lookout.webp`, `valley.webp` and `valley-portrait.webp` with a fictional computer character. Adjusted the hero placement in `app/desktop.css` and refreshed the hero description, share images and alt text.
+- Lint, typecheck, production build, Chrome and WebKit interaction checks and 46 responsive widths passed. Verified the production preview serves the updated share cards and uses the portrait valley on phones.
+
+### Simpler menu bar
+
+- Removed the mobile site menu. The header keeps the home link, GitHub, the appearance switch and two session readings. Release notes moved to the closing section. The provider row expands to show the other eight providers.
+- Removed the italic font and the GitHub star count request. Updated both share cards and kept the Customize drag handles inside their rows.
+- Passed lint, typecheck and a production build. Tested the app preview, provider list, copy actions, download links and appearance in Chrome and WebKit at 320, 390, 768, 1024 and 1440 px. Verified dragging and checked 46 widths from 320 to 2560 px in Chrome.
+
+### Bold headings and all providers
+
+- Removed the serif font and periods in headings. Updated both share cards. The desktop poster scales with viewport height to make room for the logos.
+- The provider grid renders all 12 stable links in the initial HTML. Verified names and anchors against the stable release docs. The beta details sit with the downloads and “Add a provider” sits with the GitHub link.
+- Production build, lint, typecheck, Chrome and WebKit checks passed. Checked 46 widths from 320 to 2560 px, plus 23 screen sizes for label spacing and title wrapping. At 1280 × 720 and 1366 × 768, the complete row fits on the first screen.
+
+### Wi-Fi preview
+
+- Served the production build on the Mac’s Wi-Fi address, keeping localhost on the same port. Verified the page, all 12 provider marks and the mascot through the LAN URL from the Mac.
+
+- Restored both periods in “Built for Mac. Open source.” only. Verified the local and Wi-Fi previews and checked that the heading stays on two lines from 320 to 1440 px.

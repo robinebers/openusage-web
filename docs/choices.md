@@ -210,3 +210,37 @@
 - Alerts card follows the app's four notifications: Warning and Critical (30% and 10% left by default, adjustable), Will Run Out, and Use It or Lose It. The hover-for-pace clause went to keep the card the same length as its neighbours.
 - Description, OG/Twitter and JSON-LD say "Claude, ChatGPT, Cursor, Copilot and N more", the same `providerSummary` string the hero uses, so the count follows `plugins.length`.
 - Title keeps "Cursor, Claude Code, Codex and more": those are the tool names people search, not the app's provider names.
+
+## 2026-12-12
+
+### Alpine desktop
+
+- Chose a Mac desktop at dusk as the default. The sun button swaps to daylight and a light dashboard. Phones use separate portrait compositions. [Artwork and prompts](artwork.md).
+- Modeled the interactive preview on [0.8.2-beta.4](https://github.com/robinebers/openusage/tree/v0.8.2-beta.4), the newest available build. All Usage opens first to show several providers. The menu bar, Priority and All Usage share local sample readings. Settings and refresh only affect the demo.
+- Both Mac download buttons use the latest stable release’s DMG. The version link opens its notes. The beta remains a separate choice. The provider list follows [stable 0.8.1](https://github.com/robinebers/openusage/tree/v0.8.1), including Amp. The expanded list explains Antigravity and Grok Build in the beta.
+- Use bundled Geist fonts and public icons. The maintainer links no longer need the paid icon registry.
+
+### Illustrated lookout
+
+- The first poster featured a personal portrait in a red jacket. Separate the transparent lookout from the sky so the framing survives changes to screen size and appearance. [Artwork notes](artwork.md).
+- Open on a dark mountain scene. The sun switches to a cream daylight edition. Use Fraunces for headlines, Geist for body text and system fonts for the Mac controls.
+- Share the top bar between navigation and the interactive sample readings. Above 960 px the dashboard starts open. On smaller screens a tap on the readings reveals it without covering the character on arrival.
+- Keep the terminal example within the feature tour. Homebrew still copies the installation command from the hero.
+
+### Mac mascot
+
+- Replace the portrait with a fictional compact Mac. Keep the parka, binoculars and moon, and let the computer screen carry the expression. The same mascot appears on the ledge in both valley illustrations and on both share cards.
+- Leave space between the binoculars and the dashboard as the viewport narrows. On phones the mascot sits below the buttons.
+
+### Simpler menu bar
+
+- Keep the wordmark and GitHub as the only header links. The usage preview opens from the same control at every screen size. The release notes sit beside the final download.
+- Start with one session percentage each for Claude and ChatGPT. Weekly limits remain visible inside the preview and can be pinned with Customize.
+- Use one upright Fraunces weight for all headings. Color gives the final words of the headline emphasis. Download for Mac is the primary action and Homebrew copies the install command.
+- Show Claude, ChatGPT, Cursor and Copilot first. Expand the remaining providers in place.
+
+### Bold headings and all providers
+
+- Use the page’s existing Geist Sans family for headings, body text and logo labels. Only the two statements “Built for Mac. Open source.” take periods in a heading. The preview retains the Mac system font and code uses Geist Mono.
+- Show all 12 [stable providers](https://github.com/robinebers/openusage/blob/v0.8.1/docs/providers.md) with their names and docs links. Use one row on wide screens and wrap to six, four or three columns as space allows.
+- Size the poster to leave space for the logos on shorter laptops. Keep the Antigravity mark and the [beta changes](https://github.com/robinebers/openusage/blob/v0.8.2-beta.4/docs/providers.md) beside the beta download. Place “Add a provider” with the open-source links.

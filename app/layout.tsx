@@ -1,20 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/next";
 import { providerSummary } from "@/lib/plugins";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
-});
-
 const siteUrl = "https://www.openusage.ai";
 const title =
   "OpenUsage - AI Limits Tracker for Cursor, Claude Code, Codex and more";
-const description = `Never hit your AI limits by surprise. See every AI coding subscription in your menu bar. Track ${providerSummary}. Free and open source for macOS.`;
+const description = `Track AI usage, rate limits and reset times in your Mac menu bar. Works with ${providerSummary}. Free and open source for macOS.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -64,7 +58,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0731f8",
+  themeColor: "#0d1b1f",
 };
 
 const jsonLd = {
@@ -85,7 +79,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="antialiased">
         <script
           type="application/ld+json"

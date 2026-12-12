@@ -1,37 +1,48 @@
-import Link from "next/link";
-import { AppLogo } from "@/components/brand";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Moon, Sun } from "lucide-react";
+import { AppLogo, GitHubMark } from "@/components/brand";
+import { AppPreview } from "@/components/preview/app-preview";
 import { TrackedLink } from "@/components/tracked-link";
-import { RELEASES_URL, REPO_URL } from "@/lib/github";
-import { focusRing } from "@/lib/button-styles";
+import { REPO_URL } from "@/lib/github";
 import { external } from "@/lib/utils";
 
-const link = `rounded-[4px] text-[16px] font-medium text-subtle transition-colors hover:text-ink max-md:hidden ${focusRing}`;
+export function SiteNav({ betaVersion }: { betaVersion: string | null }) {
+  const header = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState<boolean>();
 
-export function SiteNav({ downloadUrl }: { downloadUrl: string }) {
+  useEffect(() => {
+    // Pin the demo on desktop. On small screens it opens from the readings.
+    const compact = window.matchMedia("(max-width: 960px)");
+    function changeLayout() {
+      setOpen(!compact.matches);
+    }
+    function dismiss(event: PointerEvent) {
+      if (compact.matches && !header.current?.contains(event.target as Node)) setOpen(false);
+    }
+    changeLayout();
+    compact.addEventListener("change", changeLayout);
+    document.addEventListener("pointerdown", dismiss);
+    return () => {
+      compact.removeEventListener("change", changeLayout);
+      document.removeEventListener("pointerdown", dismiss);
+    };
+  }, []);
+
   return (
-    <header className="mx-auto flex h-14 w-full max-w-[1384px] items-center justify-between px-gutter md:h-[76px]">
-      <Link href="/" prefetch={false} aria-label="OpenUsage home" className={`rounded-[8px] ${focusRing}`}>
-        <AppLogo />
-      </Link>
-      <nav aria-label="Main" className="flex items-center gap-8">
-        <a href="#features" className={link}>
-          Features
-        </a>
-        <TrackedLink event="nav_changelog_clicked" href={RELEASES_URL} {...external} className={link}>
-          Changelog
-        </TrackedLink>
-        <TrackedLink event="nav_github_clicked" href={REPO_URL} {...external} className={link}>
-          GitHub
-        </TrackedLink>
-        <TrackedLink
-          event="nav_download_clicked"
-          href={downloadUrl}
-          {...external}
-          className={`inline-flex h-9 items-center rounded-full bg-ink px-4 text-[14px] font-bold text-white transition-colors hover:bg-black md:h-10 md:px-[18px] md:text-[15px] ${focusRing}`}
-        >
-          Download
-        </TrackedLink>
-      </nav>
+    <header ref={header} className="site-nav" data-preview={open}>
+      <a href="#home" aria-label="OpenUsage home"><AppLogo /></a>
+      <TrackedLink event="nav_github_clicked" aria-label="OpenUsage on GitHub"
+        href={REPO_URL} {...external} className="github-button">
+        <GitHubMark size={16} /><span>GitHub</span>
+      </TrackedLink>
+      <label className="theme-switch" title="Switch appearance">
+        <input id="daylight" type="checkbox" role="switch" aria-label="Light mode" />
+        <Sun size={18} />
+        <Moon size={17} />
+      </label>
+      <AppPreview betaVersion={betaVersion} open={open ?? true} onOpenChange={setOpen} />
     </header>
   );
 }
