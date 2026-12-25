@@ -1,5 +1,9 @@
 # Choices
 
+## 2026-12-25
+
+- Use Bun for local and Vercel installs. The old npm lockfile omitted Sentry and could install a different dependency tree. Keep Sentry on 10.x and override its build plugin's only `glob` dependency to 14.0.6 or newer for the patched matcher.
+
 ## 2026-08-29
 
 ### Drop launch notices

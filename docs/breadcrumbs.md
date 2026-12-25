@@ -1,5 +1,9 @@
 # Breadcrumbs
 
+## 2026-12-25
+
+- Updated Next.js, React and Sentry. Vercel installs from `bun.lock` with `bun install --frozen-lockfile`. See [choices](choices.md).
+
 ## 2026-08-29
 
 - Removed the sticky "OpenUsage has changed" banner (`components/announcement-banner.tsx` trashed) and the muted "Looking for v0.6.28?" link from both CTAs. `LEGACY_VERSION` still drives contributor backfill only.
